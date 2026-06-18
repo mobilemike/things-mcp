@@ -450,8 +450,8 @@ async def get_tag_usage(only_unused: bool = False) -> str:
     Useful for cleaning up tags that accumulate over time. Identify
     rarely-used or unused tags first; then either remove them from any
     remaining items (via update_todo's tags parameter) or delete the
-    tag manually in Things — the URL scheme does not support tag
-    deletion or renaming.
+    tag manually in Things — tag deletion and renaming are not supported
+    programmatically.
 
     Args:
         only_unused: If true, return only tags with zero items.
@@ -597,6 +597,10 @@ async def add_todo(
 ) -> str:
     """Create a new todo in Things
 
+    Pass title, notes, and tags as plain, human-readable text. Do NOT
+    URL-encode or escape them — write spaces as spaces, never "+" or
+    "%20". All encoding is handled internally.
+
     Args:
         title: Title of the todo
         notes: Notes for the todo
@@ -630,7 +634,7 @@ async def add_area(title: str) -> str:
     """Create a new Area in Things 3
 
     Areas are top-level containers in Things 3 (e.g. "Work", "Personal", "Backlog").
-    The Things URL scheme cannot create Areas, so this uses AppleScript.
+    Things provides no command to create Areas programmatically, so this uses AppleScript.
 
     Args:
         title: Title of the area
@@ -642,7 +646,7 @@ async def add_area(title: str) -> str:
 async def update_area(id: str, title: str = None, tags: List[str] = None) -> str:
     """Update an existing Area in Things 3 (rename and/or set tags)
 
-    The Things URL scheme has no area operations, so this uses AppleScript.
+    Things provides no programmatic Area operations, so this uses AppleScript.
     Only the fields you provide are changed.
 
     Note: there is no delete_area tool by design — deleting an Area in Things
@@ -677,6 +681,10 @@ async def add_project(
     todos: List[str] = None
 ) -> str:
     """Create a new project in Things
+
+    Pass title, notes, and tags as plain, human-readable text. Do NOT
+    URL-encode or escape them — write spaces as spaces, never "+" or
+    "%20". All encoding is handled internally.
 
     Args:
         title: Title of the project
@@ -722,6 +730,10 @@ async def update_todo(
     append_checklist_items: List[str] = None,
 ) -> str:
     """Update an existing todo in Things
+
+    Pass title, notes, and tags as plain, human-readable text. Do NOT
+    URL-encode or escape them — write spaces as spaces, never "+" or
+    "%20". All encoding is handled internally.
 
     Args:
         id: ID of the todo to update
@@ -781,9 +793,9 @@ async def bulk_update_todos(
 
     Use for weekly-review style operations — e.g. "move every grocery item
     in my inbox to Shopping List", "tag this batch with 'next-quarter'",
-    "complete all of these". One URL invocation replaces N sequential
-    update_todo calls, which makes 20-task moves feel instant instead of
-    taking minutes.
+    "complete all of these". A single batched operation replaces N
+    sequential update_todo calls, which makes 20-task moves feel instant
+    instead of taking minutes.
 
     All non-None parameters apply to every id in 'ids'. For per-item
     changes use update_todo individually.
@@ -856,6 +868,10 @@ async def update_project(
     canceled: bool = None
 ) -> str:
     """Update an existing project in Things
+
+    Pass title, notes, and tags as plain, human-readable text. Do NOT
+    URL-encode or escape them — write spaces as spaces, never "+" or
+    "%20". All encoding is handled internally.
 
     Args:
         id: ID of the project to update
